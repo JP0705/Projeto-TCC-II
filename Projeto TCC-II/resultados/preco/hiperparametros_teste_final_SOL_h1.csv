@@ -1,0 +1,6 @@
+modelo,alpha,epsilon,l1_ratio,ativo
+OLS,,,,SOL
+Ridge,0.1,,,SOL
+Lasso,0.01,,,SOL
+ElasticNet,0.01,,0.9,SOL
+Huber,0.1,1.2,,SOL

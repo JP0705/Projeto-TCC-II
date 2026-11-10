@@ -1,0 +1,311 @@
+{
+  "executado_em": "2026-11-07T00:08:06-03:00",
+  "tempo_execucao_s": 94.3,
+  "versoes": {
+    "python": "3.10.8",
+    "numpy": "2.2.6",
+    "pandas": "2.3.3",
+    "scikit-learn": "1.7.2"
+  },
+  "alvo": "retorno",
+  "coluna_alvo": "alvo_retorno_t1",
+  "variaveis": [
+    "dolar_repetido",
+    "retorno_dolar",
+    "retorno_log",
+    "retorno_lag1",
+    "retorno_lag2",
+    "retorno_lag3",
+    "retorno_lag7",
+    "razao_mm7",
+    "razao_mm30",
+    "volatilidade_7d",
+    "volatilidade_30d",
+    "amplitude_dia",
+    "var_volume",
+    "razao_volume_mm7",
+    "fim_de_semana"
+  ],
+  "horizonte": 1,
+  "fracao_teste": 0.2,
+  "busca_hiperparametros": true,
+  "n_dobras": 5,
+  "n_dobras_internas": 3,
+  "gap": 1,
+  "semente": 42,
+  "grades": {
+    "OLS": {},
+    "Ridge": {
+      "alpha": [
+        0.01,
+        0.03162277660168379,
+        0.1,
+        0.31622776601683794,
+        1.0,
+        3.1622776601683795,
+        10.0,
+        31.622776601683793,
+        100.0,
+        316.22776601683796,
+        1000.0,
+        3162.2776601683795,
+        10000.0,
+        31622.776601683792,
+        100000.0,
+        316227.7660168379,
+        1000000.0,
+        3162277.6601683795,
+        10000000.0
+      ]
+    },
+    "Lasso": {
+      "alpha": [
+        1e-05,
+        3.1622776601683795e-05,
+        0.0001,
+        0.00031622776601683794,
+        0.001,
+        0.0031622776601683794,
+        0.01,
+        0.03162277660168379,
+        0.1,
+        0.31622776601683794,
+        1.0
+      ]
+    },
+    "ElasticNet": {
+      "alpha": [
+        0.0001,
+        0.001,
+        0.01,
+        0.1,
+        1.0,
+        10.0
+      ],
+      "l1_ratio": [
+        0.1,
+        0.3,
+        0.5,
+        0.7,
+        0.9
+      ]
+    },
+    "Huber": {
+      "alpha": [
+        1e-05,
+        0.001,
+        0.1,
+        1.0,
+        10.0,
+        100.0,
+        1000.0,
+        10000.0
+      ],
+      "epsilon": [
+        1.2,
+        1.35,
+        1.75
+      ]
+    }
+  },
+  "ativos": {
+    "BTC": {
+      "arquivo": "dados/base_bitcoin.csv",
+      "sha256": "790b9812b6c8d7db6307613d07a3041ff181e4cfc41323bd6dfbc92f5beb57ad",
+      "linhas_brutas": 1460,
+      "primeira_data": "2021-01-01",
+      "ultima_data": "2024-12-30",
+      "obs_uteis": 1460,
+      "n_variaveis": 15,
+      "desenvolvimento": {
+        "inicio": "2021-01-01",
+        "fim": "2024-03-13",
+        "n": 1168
+      },
+      "teste_final": {
+        "inicio": "2024-03-14",
+        "fim": "2024-12-30",
+        "n": 292
+      },
+      "dobras": [
+        {
+          "dobra": 1,
+          "treino_inicio": "2021-01-01",
+          "treino_fim": "2021-07-16",
+          "validacao_inicio": "2021-07-18",
+          "validacao_fim": "2022-01-27",
+          "n_treino": 197,
+          "n_validacao": 194
+        },
+        {
+          "dobra": 2,
+          "treino_inicio": "2021-01-01",
+          "treino_fim": "2022-01-26",
+          "validacao_inicio": "2022-01-28",
+          "validacao_fim": "2022-08-09",
+          "n_treino": 391,
+          "n_validacao": 194
+        },
+        {
+          "dobra": 3,
+          "treino_inicio": "2021-01-01",
+          "treino_fim": "2022-08-08",
+          "validacao_inicio": "2022-08-10",
+          "validacao_fim": "2023-02-19",
+          "n_treino": 585,
+          "n_validacao": 194
+        },
+        {
+          "dobra": 4,
+          "treino_inicio": "2021-01-01",
+          "treino_fim": "2023-02-18",
+          "validacao_inicio": "2023-02-20",
+          "validacao_fim": "2023-09-01",
+          "n_treino": 779,
+          "n_validacao": 194
+        },
+        {
+          "dobra": 5,
+          "treino_inicio": "2021-01-01",
+          "treino_fim": "2023-08-31",
+          "validacao_inicio": "2023-09-02",
+          "validacao_fim": "2024-03-13",
+          "n_treino": 973,
+          "n_validacao": 194
+        }
+      ]
+    },
+    "ETH": {
+      "arquivo": "dados/base_ethereum.csv",
+      "sha256": "9b40a2b9cf5f3612269a69d697f545d25d9c9af421e94887766b50e636fc921d",
+      "linhas_brutas": 1460,
+      "primeira_data": "2021-01-01",
+      "ultima_data": "2024-12-30",
+      "obs_uteis": 1460,
+      "n_variaveis": 15,
+      "desenvolvimento": {
+        "inicio": "2021-01-01",
+        "fim": "2024-03-13",
+        "n": 1168
+      },
+      "teste_final": {
+        "inicio": "2024-03-14",
+        "fim": "2024-12-30",
+        "n": 292
+      },
+      "dobras": [
+        {
+          "dobra": 1,
+          "treino_inicio": "2021-01-01",
+          "treino_fim": "2021-07-16",
+          "validacao_inicio": "2021-07-18",
+          "validacao_fim": "2022-01-27",
+          "n_treino": 197,
+          "n_validacao": 194
+        },
+        {
+          "dobra": 2,
+          "treino_inicio": "2021-01-01",
+          "treino_fim": "2022-01-26",
+          "validacao_inicio": "2022-01-28",
+          "validacao_fim": "2022-08-09",
+          "n_treino": 391,
+          "n_validacao": 194
+        },
+        {
+          "dobra": 3,
+          "treino_inicio": "2021-01-01",
+          "treino_fim": "2022-08-08",
+          "validacao_inicio": "2022-08-10",
+          "validacao_fim": "2023-02-19",
+          "n_treino": 585,
+          "n_validacao": 194
+        },
+        {
+          "dobra": 4,
+          "treino_inicio": "2021-01-01",
+          "treino_fim": "2023-02-18",
+          "validacao_inicio": "2023-02-20",
+          "validacao_fim": "2023-09-01",
+          "n_treino": 779,
+          "n_validacao": 194
+        },
+        {
+          "dobra": 5,
+          "treino_inicio": "2021-01-01",
+          "treino_fim": "2023-08-31",
+          "validacao_inicio": "2023-09-02",
+          "validacao_fim": "2024-03-13",
+          "n_treino": 973,
+          "n_validacao": 194
+        }
+      ]
+    },
+    "SOL": {
+      "arquivo": "dados/base_solana.csv",
+      "sha256": "77695eefc2bc2bba76a8dd047e686d28b5ca373df9f8aa35478ece3e718919e1",
+      "linhas_brutas": 1460,
+      "primeira_data": "2021-01-01",
+      "ultima_data": "2024-12-30",
+      "obs_uteis": 1460,
+      "n_variaveis": 15,
+      "desenvolvimento": {
+        "inicio": "2021-01-01",
+        "fim": "2024-03-13",
+        "n": 1168
+      },
+      "teste_final": {
+        "inicio": "2024-03-14",
+        "fim": "2024-12-30",
+        "n": 292
+      },
+      "dobras": [
+        {
+          "dobra": 1,
+          "treino_inicio": "2021-01-01",
+          "treino_fim": "2021-07-16",
+          "validacao_inicio": "2021-07-18",
+          "validacao_fim": "2022-01-27",
+          "n_treino": 197,
+          "n_validacao": 194
+        },
+        {
+          "dobra": 2,
+          "treino_inicio": "2021-01-01",
+          "treino_fim": "2022-01-26",
+          "validacao_inicio": "2022-01-28",
+          "validacao_fim": "2022-08-09",
+          "n_treino": 391,
+          "n_validacao": 194
+        },
+        {
+          "dobra": 3,
+          "treino_inicio": "2021-01-01",
+          "treino_fim": "2022-08-08",
+          "validacao_inicio": "2022-08-10",
+          "validacao_fim": "2023-02-19",
+          "n_treino": 585,
+          "n_validacao": 194
+        },
+        {
+          "dobra": 4,
+          "treino_inicio": "2021-01-01",
+          "treino_fim": "2023-02-18",
+          "validacao_inicio": "2023-02-20",
+          "validacao_fim": "2023-09-01",
+          "n_treino": 779,
+          "n_validacao": 194
+        },
+        {
+          "dobra": 5,
+          "treino_inicio": "2021-01-01",
+          "treino_fim": "2023-08-31",
+          "validacao_inicio": "2023-09-02",
+          "validacao_fim": "2024-03-13",
+          "n_treino": 973,
+          "n_validacao": 194
+        }
+      ]
+    }
+  }
+}

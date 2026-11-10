@@ -1,0 +1,6 @@
+modelo,alpha,epsilon,l1_ratio,ativo
+OLS,,,,BTC
+Ridge,10000000.0,,,BTC
+Lasso,0.1,,,BTC
+ElasticNet,0.1,,0.9,BTC
+Huber,10000.0,1.2,,BTC

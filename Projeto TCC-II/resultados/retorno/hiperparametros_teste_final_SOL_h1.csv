@@ -1,0 +1,6 @@
+modelo,alpha,epsilon,l1_ratio,ativo
+OLS,,,,SOL
+Ridge,31622.776601683792,,,SOL
+Lasso,0.1,,,SOL
+ElasticNet,0.1,,0.9,SOL
+Huber,10000.0,1.2,,SOL
