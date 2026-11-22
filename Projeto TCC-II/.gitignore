@@ -1,9 +1,0 @@
-__pycache__/
-*.pyc
-.venv/
-resultados/*/graficos/
-resultados_parcial/
-.pytest_cache/
-verificacao.log
-instalacao.log
-.claude/
