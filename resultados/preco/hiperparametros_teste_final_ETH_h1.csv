@@ -1,0 +1,6 @@
+modelo,alpha,epsilon,l1_ratio,ativo
+MQO,,,,ETH
+Ridge,0.01,,,ETH
+Lasso,0.01,,,ETH
+ElasticNet,0.01,,0.9,ETH
+Huber,1e-05,1.75,,ETH

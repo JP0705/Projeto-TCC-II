@@ -1,0 +1,20 @@
+[theme]
+primaryColor = "#A4133C"
+
+[theme.light]
+primaryColor = "#A4133C"
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#FBF3F5"
+textColor = "#2B1B1F"
+
+[theme.dark]
+primaryColor = "#E0446E"
+backgroundColor = "#141012"
+secondaryBackgroundColor = "#2A1C21"
+textColor = "#F3E9EC"
+
+[client]
+showSidebarNavigation = false
+
+[browser]
+gatherUsageStats = false
