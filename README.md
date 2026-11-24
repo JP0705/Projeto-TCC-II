@@ -7,6 +7,14 @@ de persistência. Os resultados são apresentados em um painel interativo (Strea
 > **Aviso acadêmico:** os resultados descrevem o desempenho histórico dos modelos nos dados do
 > estudo e não são recomendação de investimento nem garantia de comportamento futuro.
 
+## Autores
+
+- Carlos Alberto de Queiroz Junior
+- João Victor D. Pimenta
+- Rafael Gomes Pimentel
+
+Orientador: Prof. George Mendes Marra · Bacharelado em Engenharia de Software · UNIALFA · Goiânia/GO · 2026
+
 ## Estrutura de pastas
 
 ```
