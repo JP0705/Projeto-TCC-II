@@ -13,7 +13,7 @@ de persistência. Os resultados são apresentados em um painel interativo (Strea
 - João Victor D. Pimenta
 - Rafael Gomes Pimentel
 
-Orientador: Prof. George Mendes Marra · Bacharelado em Engenharia de Software · UNIALFA · Goiânia/GO · 2026
+Orientador: Prof. Me. George Mendes Marra · Bacharelado em Engenharia de Software · UNIALFA · Goiânia/GO · 2026
 
 ## Estrutura de pastas
 
