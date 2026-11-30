@@ -9,7 +9,7 @@ de persistência. Os resultados são apresentados em um painel interativo (Strea
 
 ## Autores
 
-- Carlos Alberto de Queiroz Junior
+- Carlos Alberto de Queiroz Júnior
 - João Victor D. Pimenta
 - Rafael Gomes Pimentel
 
