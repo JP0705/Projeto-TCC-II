@@ -9,11 +9,13 @@ from __future__ import annotations
 AVISO_ACADEMICO = ("Trabalho acadêmico. Previsões não são garantia de comportamento "
                    "futuro nem recomendação de investimento.")
 
-TITULO_TCC = ("Motor de regressão linear e variantes regularizadas aplicado à "
-              "predição de preços de criptomoedas")
+TITULO_TCC = "Motor de regressão linear para criptomoedas"
+SUBTITULO_TCC = "Análise comparativa de modelos regularizados e robusto"
 AUTORES = ("Carlos Alberto de Queiroz Junior · João Victor D. Pimenta · "
            "Rafael Gomes Pimentel")
-ORIENTACAO = "Orientador: Prof. George Mendes Marra · UNIALFA · Goiânia/GO · 2026"
+ORIENTACAO = "Orientador: Prof. Me. George Mendes Marra"
+INSTITUICAO = ("Centro Universitário Alves Faria – UNIALFA · Bacharelado em Engenharia de "
+               "Software · Goiânia/GO · 2026")
 
 FONTE_DADOS = ("bases preparadas pelo projeto “base de dados”, a partir de históricos do "
                "Yahoo Finance, CoinMarketCap e Investing.com (Bitcoin e Ethereum), de um "
@@ -21,15 +23,14 @@ FONTE_DADOS = ("bases preparadas pelo projeto “base de dados”, a partir de h
 
 TEXTOS: dict[str, str] = {
     "pergunta_pesquisa": (
-        "Como a regressão linear múltipla e suas variantes regularizadas (Ridge, Lasso e "
-        "Elastic Net) e robusta (Huber) se comportam, em comparação com um baseline "
-        "ingênuo, na previsão do preço e do retorno do dia seguinte de diferentes "
-        "criptomoedas?"
+        "Como modelos de regressão regularizados (Ridge, Lasso, Elastic Net) e robusto "
+        "(Huber) se comportam, em comparação com a regressão linear múltipla e com um "
+        "baseline ingênuo, na análise do retorno diário de criptomoedas?"
     ),
     "objetivo": (
-        "Comparar esses modelos em séries temporais diárias de Bitcoin, Ethereum e Solana, "
-        "com validação que respeita a ordem do tempo, e apresentar os resultados em um "
-        "painel interativo."
+        "Desenvolver um motor de regressão em Python e usá-lo para comparar e interpretar "
+        "cinco modelos lineares sob o mesmo protocolo, apresentando os resultados num painel "
+        "interativo. O objetivo não é construir uma máquina de prever preços."
     ),
     "preco_vs_retorno": (
         "O R² do preço costuma ser muito alto porque o preço de hoje já é quase igual ao de "

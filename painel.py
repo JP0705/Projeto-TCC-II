@@ -19,8 +19,8 @@ from resultados import (
     previsoes_do_dia,
 )
 from textos import (
-    AUTORES, AVISO_ACADEMICO, FONTE_DADOS, METRICAS_DEF, ORIENTACAO, TITULO_TCC, VARIAVEIS,
-    texto,
+    AUTORES, AVISO_ACADEMICO, FONTE_DADOS, INSTITUICAO, METRICAS_DEF, ORIENTACAO,
+    SUBTITULO_TCC, TITULO_TCC, VARIAVEIS, texto,
 )
 
 PASTA_APP = Path(__file__).parent
@@ -128,7 +128,8 @@ def cabecalho(titulo: str, intro: str, *resultados: Resultados) -> None:
 
 def rodape() -> None:
     st.divider()
-    st.caption(f"{AVISO_ACADEMICO}  \n{TITULO_TCC} · {AUTORES} · {ORIENTACAO}  \n"
+    st.caption(f"{AVISO_ACADEMICO}  \n{TITULO_TCC}: {SUBTITULO_TCC} · {AUTORES}  \n"
+               f"{ORIENTACAO} · {INSTITUICAO}  \n"
                "Tema claro ou escuro: menu ⋮ no canto superior direito → Light, Dark ou "
                "System (segue o sistema).")
 
@@ -164,6 +165,10 @@ CSS_AGRADECIMENTO = """
 }
 .tcc-obrigado .tcc-titulo {
     font-size: clamp(1rem, 2vw, 1.25rem); font-weight: 600; animation: tcc-surgir .8s 1.4s both;
+}
+.tcc-obrigado .tcc-subtitulo {
+    margin-top: .3rem; font-size: clamp(.95rem, 1.8vw, 1.1rem); font-style: italic;
+    color: rgba(255, 247, 249, .88); animation: tcc-surgir .8s 1.5s both;
 }
 .tcc-obrigado .tcc-autores {
     margin-top: .7rem; font-size: clamp(.95rem, 1.8vw, 1.1rem); animation: tcc-surgir .8s 1.6s both;
@@ -204,8 +209,9 @@ def tela_agradecimento() -> None:
         f'<div class="tcc-frase">{e(texto("agradecimento"))}</div>'
         '<div class="tcc-linha"></div>'
         f'<div class="tcc-titulo">{e(TITULO_TCC)}</div>'
+        f'<div class="tcc-subtitulo">{e(SUBTITULO_TCC)}</div>'
         f'<div class="tcc-autores">{e(AUTORES)}</div>'
-        f'<div class="tcc-orientacao">{e(ORIENTACAO)}</div>'
+        f'<div class="tcc-orientacao">{e(ORIENTACAO)}<br>{e(INSTITUICAO)}</div>'
         '</div></div>',
         unsafe_allow_html=True,
     )

@@ -1,19 +1,25 @@
-# TCC II: estudo comparativo de regressão linear em criptomoedas
+# Motor de regressão linear para criptomoedas
 
-Compara regressão linear múltipla por Mínimos Quadrados Ordinários (MQO), Ridge, Lasso, Elastic Net e Huber na previsão do
-**retorno** e do **preço** do dia seguinte de Bitcoin, Ethereum e Solana, sempre contra um baseline
-de persistência. Os resultados são apresentados em um painel interativo (Streamlit + Plotly).
+*Análise comparativa de modelos regularizados e robusto*
+
+Compara modelos de regressão regularizados (Ridge, Lasso e Elastic Net) e robusto (Huber) com a
+regressão linear múltipla por Mínimos Quadrados Ordinários (MQO) e com um baseline ingênuo, na
+análise do **retorno** diário de Bitcoin, Ethereum e Solana. O **preço** do dia seguinte entra como
+comparação, para mostrar por que o R² do preço engana. Os resultados são apresentados em um painel
+interativo (Streamlit + Plotly).
 
 > **Aviso acadêmico:** os resultados descrevem o desempenho histórico dos modelos nos dados do
 > estudo e não são recomendação de investimento nem garantia de comportamento futuro.
 
 ## Autores
 
-- Carlos Alberto de Queiroz Júnior
+- Carlos Alberto de Queiroz Junior
 - João Victor D. Pimenta
 - Rafael Gomes Pimentel
 
-Orientador: Prof. Me. George Mendes Marra · Bacharelado em Engenharia de Software · UNIALFA · Goiânia/GO · 2026
+Orientador: Prof. Me. George Mendes Marra
+
+Centro Universitário Alves Faria – UNIALFA · Bacharelado em Engenharia de Software · Goiânia/GO · 2026
 
 ## Estrutura de pastas
 
