@@ -137,49 +137,93 @@ def rodape() -> None:
 # ------------------------------------------------------ encerramento
 CSS_AGRADECIMENTO = """
 <style>
-@keyframes tcc-subir {from {transform: translateY(100%);} to {transform: translateY(0);}}
+/* 1. a página desfoca; 2. a cortina desce em duas camadas; 3. o texto surge em cascata */
+@keyframes tcc-velar {from {opacity: 0;} to {opacity: 1;}}
+@keyframes tcc-descer {from {transform: translateY(-100%);} to {transform: translateY(0);}}
 @keyframes tcc-surgir {
-    from {opacity: 0; transform: translateY(14px) scale(.94); filter: blur(6px);}
+    from {opacity: 0; transform: translateY(14px) scale(.96); filter: blur(6px);}
     to {opacity: 1; transform: none; filter: none;}
 }
+@keyframes tcc-letra {
+    0% {opacity: 0; transform: translateY(.45em) rotate(4deg); filter: blur(8px);}
+    60% {opacity: 1; filter: blur(0);}
+    100% {opacity: 1; transform: none; filter: none;}
+}
 @keyframes tcc-linha {from {transform: scaleX(0);} to {transform: scaleX(1);}}
+@keyframes tcc-brilho {
+    0% {opacity: 0; transform: scale(.7);}
+    40% {opacity: .9; transform: scale(1);}
+    100% {opacity: .55; transform: scale(1.08);}
+}
+@keyframes tcc-respirar {from {opacity: .55; transform: scale(1.08);} to {opacity: .85; transform: scale(.96);}}
+@keyframes tcc-pregas {from {opacity: 1;} to {opacity: .35;}}
+
+.tcc-veu {  /* a página some no desfoque antes da cortina; o container não pode ter transform */
+    position: fixed; inset: 0; z-index: 999997; pointer-events: none;
+    background: rgba(20, 0, 8, .35); backdrop-filter: blur(5px); -webkit-backdrop-filter: blur(5px);
+    animation: tcc-velar .5s ease both;
+}
+.tcc-cortina, .tcc-cortina-fundo {position: fixed; inset: 0 0 -10px 0; pointer-events: none;}
+.tcc-cortina-fundo {
+    z-index: 999998; background: #F3D6DE;
+    animation: tcc-descer .85s cubic-bezier(.7, 0, .2, 1) both;
+}
+.tcc-cortina {
+    z-index: 999999; border-bottom: 6px solid #E0446E;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, .35);
+    background: radial-gradient(circle at 50% 30%, #BE1A4E 0%, #A4133C 42%, #4F0A1F 100%);
+    animation: tcc-descer 1.05s .12s cubic-bezier(.7, 0, .2, 1) both;
+}
+.tcc-cortina::before {  /* pregas do tecido */
+    content: ""; position: absolute; inset: 0;
+    background: repeating-linear-gradient(90deg, rgba(0, 0, 0, .14) 0, rgba(255, 255, 255, .05) 3.5%,
+                                          rgba(0, 0, 0, .14) 7%);
+    animation: tcc-pregas 1.6s 1.1s ease both;
+}
 .tcc-obrigado {
     position: fixed; inset: 0; z-index: 1000000; overflow-y: auto;
     display: flex; align-items: center; justify-content: center;
     padding: 32px 16px 88px; text-align: center; color: #FFF7F9;
-    background: radial-gradient(circle at 50% 35%, #BE1A4E 0%, #A4133C 40%, #4F0A1F 100%);
-    animation: tcc-subir .9s cubic-bezier(.22, 1, .36, 1) both;
 }
-.tcc-obrigado .tcc-conteudo {max-width: 900px;}
+.tcc-obrigado .tcc-conteudo {position: relative; max-width: 900px;}
+.tcc-obrigado .tcc-conteudo::before {  /* brilho suave atrás do "Obrigado!" */
+    content: ""; position: absolute; left: 50%; top: -10%; width: 560px; height: 300px;
+    margin-left: -280px; border-radius: 50%; z-index: -1; filter: blur(30px);
+    background: radial-gradient(closest-side, rgba(255, 214, 226, .45), transparent);
+    animation: tcc-brilho 1.4s 1.1s ease-out both, tcc-respirar 5s 2.5s ease-in-out infinite alternate;
+}
 .tcc-obrigado .tcc-grande {
     font-size: clamp(3rem, 10vw, 6.5rem); font-weight: 800; line-height: 1.05;
-    letter-spacing: -0.02em; animation: tcc-surgir .9s .75s both;
+    letter-spacing: -0.02em; text-shadow: 0 6px 30px rgba(40, 0, 12, .35);
+}
+.tcc-obrigado .tcc-grande span {
+    display: inline-block; animation: tcc-letra .7s cubic-bezier(.2, .8, .2, 1) both;
 }
 .tcc-obrigado .tcc-frase {
     margin-top: .6rem; font-size: clamp(1.1rem, 2.6vw, 1.6rem);
-    color: rgba(255, 247, 249, .92); animation: tcc-surgir .8s 1s both;
+    color: rgba(255, 247, 249, .92); animation: tcc-surgir .8s 1.85s both;
 }
 .tcc-obrigado .tcc-linha {
     width: 96px; height: 2px; margin: 2rem auto 1.6rem; background: rgba(255, 247, 249, .55);
-    animation: tcc-linha .7s 1.25s both;
+    animation: tcc-linha .7s 2.1s cubic-bezier(.2, .8, .2, 1) both;
 }
 .tcc-obrigado .tcc-titulo {
-    font-size: clamp(1rem, 2vw, 1.25rem); font-weight: 600; animation: tcc-surgir .8s 1.4s both;
+    font-size: clamp(1rem, 2vw, 1.25rem); font-weight: 600; animation: tcc-surgir .8s 2.25s both;
 }
 .tcc-obrigado .tcc-subtitulo {
     margin-top: .3rem; font-size: clamp(.95rem, 1.8vw, 1.1rem); font-style: italic;
-    color: rgba(255, 247, 249, .88); animation: tcc-surgir .8s 1.5s both;
+    color: rgba(255, 247, 249, .88); animation: tcc-surgir .8s 2.35s both;
 }
 .tcc-obrigado .tcc-autores {
-    margin-top: .7rem; font-size: clamp(.95rem, 1.8vw, 1.1rem); animation: tcc-surgir .8s 1.6s both;
+    margin-top: .7rem; font-size: clamp(.95rem, 1.8vw, 1.1rem); animation: tcc-surgir .8s 2.5s both;
 }
 .tcc-obrigado .tcc-orientacao {
     margin-top: .4rem; font-size: .95rem; color: rgba(255, 247, 249, .78);
-    animation: tcc-surgir .8s 1.8s both;
+    animation: tcc-surgir .8s 2.65s both;
 }
 .st-key-voltar_agradecimento {
     position: fixed; right: 24px; bottom: 20px; z-index: 1000001; width: auto !important;
-    animation: tcc-surgir .6s 2.1s both;
+    animation: tcc-surgir .6s 3s both;
 }
 .st-key-voltar_agradecimento button {
     background: transparent; color: #FFF7F9; border: 1px solid rgba(255, 247, 249, .55);
@@ -188,7 +232,9 @@ CSS_AGRADECIMENTO = """
     background: rgba(255, 247, 249, .12); color: #FFFFFF; border-color: #FFFFFF;
 }
 @media (prefers-reduced-motion: reduce) {
-    .tcc-obrigado, .tcc-obrigado *, .st-key-voltar_agradecimento {animation: none !important;}
+    .tcc-cortina, .tcc-cortina::before, .tcc-cortina-fundo, .tcc-obrigado *,
+    .tcc-obrigado .tcc-conteudo::before, .st-key-voltar_agradecimento,
+    .tcc-veu {animation: none !important;}
 }
 </style>
 """
@@ -200,12 +246,16 @@ def _marcar_agradecimento(ligado: bool) -> None:
 
 
 def tela_agradecimento() -> None:
-    """Encerramento da apresentação: cortina vinho sobe e o agradecimento surge por cima."""
+    """Encerramento: a página desfoca, a cortina vinho desce e o agradecimento surge em cascata."""
     e = html.escape
+    letras = "".join(
+        f'<span style="animation-delay: {1.15 + 0.06 * i:.2f}s">{e(c)}</span>'
+        for i, c in enumerate("Obrigado!"))
     st.markdown(CSS_AGRADECIMENTO, unsafe_allow_html=True)
     st.markdown(
+        '<div class="tcc-veu"></div><div class="tcc-cortina-fundo"></div><div class="tcc-cortina"></div>'
         '<div class="tcc-obrigado"><div class="tcc-conteudo">'
-        '<div class="tcc-grande">Obrigado!</div>'
+        f'<div class="tcc-grande" role="heading" aria-label="Obrigado!">{letras}</div>'
         f'<div class="tcc-frase">{e(texto("agradecimento"))}</div>'
         '<div class="tcc-linha"></div>'
         f'<div class="tcc-titulo">{e(TITULO_TCC)}</div>'
