@@ -225,7 +225,7 @@ def botao_agradecimento() -> None:
     st.write("")
     _, meio, _ = st.columns([1, 1, 1])
     with meio:
-        st.button("Encerrar apresentação", type="primary", icon=":material/favorite:",
+        st.button("Encerrar apresentação", type="primary", icon=":material/school:",
                   key="btn_agradecimento", width="stretch",
                   on_click=_marcar_agradecimento, args=(True,))
 
