@@ -6,7 +6,7 @@ CHAVES = [
     "pergunta_pesquisa", "objetivo", "preco_vs_retorno", "limitacoes", "previsao_constante",
     "ind_bate_baseline", "ind_consistencia", "ind_acuracia", "ind_estabilidade",
     "ind_alpha_limite", "ind_coef_zerados", "fluxo_motor", "intro_preco", "armadilha",
-    "intro_retorno", "intro_comparacao", "como_interagir",
+    "intro_retorno", "intro_comparacao", "como_interagir", "agradecimento",
 ]
 
 

@@ -109,3 +109,17 @@ def test_sem_destaque_avisa(monkeypatch, resultados_motor, tmp_path):
     at = _abrir(monkeypatch, pasta, PAGINAS[1])
     assert any(PENDENTE in a for a in _avisos(at))
     assert any(s.value.endswith("modelo destaque —") for s in at.subheader)
+
+
+def test_encerramento_com_agradecimento(monkeypatch, resultados_motor):
+    from textos import AUTORES, TITULO_TCC
+
+    at = _abrir(monkeypatch, resultados_motor, PAGINAS[2])
+    at.button(key="btn_agradecimento").click().run()
+    assert not at.exception, [e.value for e in at.exception]
+    html = " ".join(m.value for m in at.markdown)
+    assert "Obrigado!" in html and TITULO_TCC in html and AUTORES in html
+
+    at.button(key="btn_voltar").click().run()
+    assert not at.exception, [e.value for e in at.exception]
+    assert [t.value for t in at.title] == [TITULOS[2]]

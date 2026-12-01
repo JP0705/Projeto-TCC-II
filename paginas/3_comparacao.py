@@ -10,6 +10,11 @@ from resultados import (
 )
 from textos import texto
 
+# Encerramento: a cortina é desenhada antes de tudo e a página continua por baixo dela,
+# para a animação subir sobre o conteúdo e o "Voltar" reencontrar a página como estava.
+if st.session_state.get("agradecimento"):
+    p.tela_agradecimento()
+
 res_retorno = p.resultados_do_alvo("retorno")
 res_preco = p.resultados_do_alvo("preco")
 p.cabecalho("Comparação dos modelos", texto("intro_comparacao"), res_retorno, res_preco)
@@ -137,4 +142,5 @@ with st.expander("Detalhes técnicos: métricas completas, estabilidade entre do
     p.detalhes_configuracao(res)
 
 p.saiba_mais_metricas()
+p.botao_agradecimento()
 p.rodape()

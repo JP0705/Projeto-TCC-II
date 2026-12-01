@@ -4,6 +4,7 @@ Só exibe resultados já salvos pelo motor; todo cálculo vem de ``resultados.py
 """
 from __future__ import annotations
 
+import html
 import json
 from datetime import date
 from pathlib import Path
@@ -130,6 +131,97 @@ def rodape() -> None:
     st.caption(f"{AVISO_ACADEMICO}  \n{TITULO_TCC} · {AUTORES} · {ORIENTACAO}  \n"
                "Tema claro ou escuro: menu ⋮ no canto superior direito → Light, Dark ou "
                "System (segue o sistema).")
+
+
+# ------------------------------------------------------ encerramento
+CSS_AGRADECIMENTO = """
+<style>
+@keyframes tcc-subir {from {transform: translateY(100%);} to {transform: translateY(0);}}
+@keyframes tcc-surgir {
+    from {opacity: 0; transform: translateY(14px) scale(.94); filter: blur(6px);}
+    to {opacity: 1; transform: none; filter: none;}
+}
+@keyframes tcc-linha {from {transform: scaleX(0);} to {transform: scaleX(1);}}
+.tcc-obrigado {
+    position: fixed; inset: 0; z-index: 1000000; overflow-y: auto;
+    display: flex; align-items: center; justify-content: center;
+    padding: 32px 16px 88px; text-align: center; color: #FFF7F9;
+    background: radial-gradient(circle at 50% 35%, #BE1A4E 0%, #A4133C 40%, #4F0A1F 100%);
+    animation: tcc-subir .9s cubic-bezier(.22, 1, .36, 1) both;
+}
+.tcc-obrigado .tcc-conteudo {max-width: 900px;}
+.tcc-obrigado .tcc-grande {
+    font-size: clamp(3rem, 10vw, 6.5rem); font-weight: 800; line-height: 1.05;
+    letter-spacing: -0.02em; animation: tcc-surgir .9s .75s both;
+}
+.tcc-obrigado .tcc-frase {
+    margin-top: .6rem; font-size: clamp(1.1rem, 2.6vw, 1.6rem);
+    color: rgba(255, 247, 249, .92); animation: tcc-surgir .8s 1s both;
+}
+.tcc-obrigado .tcc-linha {
+    width: 96px; height: 2px; margin: 2rem auto 1.6rem; background: rgba(255, 247, 249, .55);
+    animation: tcc-linha .7s 1.25s both;
+}
+.tcc-obrigado .tcc-titulo {
+    font-size: clamp(1rem, 2vw, 1.25rem); font-weight: 600; animation: tcc-surgir .8s 1.4s both;
+}
+.tcc-obrigado .tcc-autores {
+    margin-top: .7rem; font-size: clamp(.95rem, 1.8vw, 1.1rem); animation: tcc-surgir .8s 1.6s both;
+}
+.tcc-obrigado .tcc-orientacao {
+    margin-top: .4rem; font-size: .95rem; color: rgba(255, 247, 249, .78);
+    animation: tcc-surgir .8s 1.8s both;
+}
+.st-key-voltar_agradecimento {
+    position: fixed; right: 24px; bottom: 20px; z-index: 1000001; width: auto !important;
+    animation: tcc-surgir .6s 2.1s both;
+}
+.st-key-voltar_agradecimento button {
+    background: transparent; color: #FFF7F9; border: 1px solid rgba(255, 247, 249, .55);
+}
+.st-key-voltar_agradecimento button:hover {
+    background: rgba(255, 247, 249, .12); color: #FFFFFF; border-color: #FFFFFF;
+}
+@media (prefers-reduced-motion: reduce) {
+    .tcc-obrigado, .tcc-obrigado *, .st-key-voltar_agradecimento {animation: none !important;}
+}
+</style>
+"""
+
+
+def _marcar_agradecimento(ligado: bool) -> None:
+    """Roda antes da página: a troca de tela acontece já no primeiro rerun, sem atraso."""
+    st.session_state["agradecimento"] = ligado
+
+
+def tela_agradecimento() -> None:
+    """Encerramento da apresentação: cortina vinho sobe e o agradecimento surge por cima."""
+    e = html.escape
+    st.markdown(CSS_AGRADECIMENTO, unsafe_allow_html=True)
+    st.markdown(
+        '<div class="tcc-obrigado"><div class="tcc-conteudo">'
+        '<div class="tcc-grande">Obrigado!</div>'
+        f'<div class="tcc-frase">{e(texto("agradecimento"))}</div>'
+        '<div class="tcc-linha"></div>'
+        f'<div class="tcc-titulo">{e(TITULO_TCC)}</div>'
+        f'<div class="tcc-autores">{e(AUTORES)}</div>'
+        f'<div class="tcc-orientacao">{e(ORIENTACAO)}</div>'
+        '</div></div>',
+        unsafe_allow_html=True,
+    )
+    with st.container(key="voltar_agradecimento"):
+        st.button("Voltar ao painel", icon=":material/arrow_back:", key="btn_voltar",
+                  on_click=_marcar_agradecimento, args=(False,))
+
+
+def botao_agradecimento() -> None:
+    """Botão do fim da última página que abre a tela de agradecimento."""
+    st.write("")
+    _, meio, _ = st.columns([1, 1, 1])
+    with meio:
+        st.button("Encerrar apresentação", type="primary", icon=":material/favorite:",
+                  key="btn_agradecimento", width="stretch",
+                  on_click=_marcar_agradecimento, args=(True,))
 
 
 def escolher_moeda(key: str) -> str:

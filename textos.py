@@ -118,6 +118,7 @@ TEXTOS: dict[str, str] = {
         "uma única vez no teste final. Variáveis e alvo são padronizados com StandardScaler, "
         "ajustado só com o treino; os coeficientes reportados são padronizados."
     ),
+    "agradecimento": "Agradecemos à banca pela atenção.",
 }
 
 # Variáveis explicativas. Números aqui são definições (janelas etc.), não resultados.
